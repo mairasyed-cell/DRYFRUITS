@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maru Dry Fruits | Premium Quality</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+:root { --primary: #8B4513; --secondary: #DAA520; --accent: #FFD700; --bg-light: #FDF5E6; --text-dark: #2c2c2c; --white: #ffffff; --shadow: 0 5px 15px rgba(0,0,0,0.1); --transition: all 0.3s ease; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+
+/* Header */
+header { background-color: var(--white); padding: 1rem 5%; position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 2rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+.logo span { color: var(--secondary); }
+nav ul { display: flex; list-style: none; gap: 25px; }
+nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: var(--transition); }
+nav a:hover { color: var(--secondary); }
+.cart-icon { position: relative; cursor: pointer; font-size: 1.5rem; color: var(--primary); }
+.cart-count { position: absolute; top: -8px; right: -10px; background: var(--secondary); color: var(--white); border-radius: 50%; padding: 2px 8px; font-size: 0.8rem; font-weight: bold; }
+
+/* Hero */
+.hero { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=2070'); background-size: cover; background-position: center; height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.hero-content p { font-size: 1.3rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+.btn { padding: 12px 30px; background: var(--secondary); color: var(--white); border: none; cursor: pointer; font-size: 1.1rem; font-weight: bold; text-decoration: none; display: inline-block; border-radius: 5px; transition: var(--transition); }
+.btn:hover { background: var(--primary); transform: scale(1.05); }
+
+/* Promo */
+.promo-section { background: var(--primary); color: var(--white); padding: 2rem 5%; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; text-align: center; }
+.promo-item h3 { color: var(--accent); font-size: 1.5rem; }
+
+/* Products */
+.section-title { text-align: center; margin: 4rem 0 2rem; color: var(--primary); font-size: 2.5rem; position: relative; }
+.section-title::after { content: ''; display: block; width: 100px; height: 3px; background: var(--secondary); margin: 10px auto; }
+.categories { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 2rem; }
+.cat-btn { padding: 10px 25px; border: 2px solid var(--primary); background: transparent; color: var(--primary); cursor: pointer; border-radius: 30px; font-weight: bold; transition: var(--transition); }
+.cat-btn.active, .cat-btn:hover { background: var(--primary); color: var(--white); }
+.products-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; padding: 0 5%; margin-bottom: 4rem; }
+.product-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); position: relative; border: 1px solid #eee; }
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+.product-img { width: 100%; height: 220px; object-fit: cover; transition: var(--transition); }
+.product-card:hover .product-img { transform: scale(1.1); }
+.product-info { padding: 1.5rem; text-align: center; }
+.product-title { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-dark); font-weight: 700; }
+.product-price { color: var(--primary); font-weight: bold; font-size: 1.3rem; margin-bottom: 1rem; }
+.card-btns { display: flex; gap: 10px; justify-content: center; }
+.btn-sm { padding: 8px 15px; font-size: 0.9rem; border-radius: 5px; border: none; cursor: pointer; transition: var(--transition); }
+.btn-view { background: #eee; color: #333; }
+.btn-add { background: var(--primary); color: var(--white); }
+.btn-view:hover { background: #ddd; } .btn-add:hover { background: var(--secondary); }
+
+/* Modals */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+.modal-content { background: var(--white); padding: 2rem; border-radius: 15px; width: 90%; max-width: 600px; position: relative; max-height: 90vh; overflow-y: auto; animation: slideUp 0.4s ease; }
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.close-modal { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #999; }
+.close-modal:hover { color: #333; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 15px 0; }
+.cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; margin-right: 15px; }
+.cart-item-details { flex-grow: 1; }
+.cart-item-title { font-weight: bold; margin-bottom: 5px; }
+.cart-item-price { color: var(--primary); }
+.remove-btn { color: red; cursor: pointer; font-size: 1.2rem; border: none; background: none; }
+.cart-total { margin-top: 20px; font-size: 1.5rem; font-weight: bold; text-align: right; color: var(--primary); }
+
+/* Contact */
+.contact-section { background: var(--white); padding: 4rem 5%; margin-top: 4rem; }
+.contact-form { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.contact-form input, .contact-form textarea { padding: 15px; border: 2px solid #eee; border-radius: 8px; font-size: 1rem; transition: var(--transition); }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--secondary); outline: none; }
+
+/* Sitemap */
+.sitemap-section { background: #1a1a1a; color: #ccc; padding: 4rem 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; }
+.sitemap-col h3 { color: var(--secondary); margin-bottom: 1.5rem; font-size: 1.3rem; border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 5px; }
+.sitemap-col ul { list-style: none; }
+.sitemap-col ul li { margin-bottom: 10px; }
+.sitemap-col a { color: #ccc; text-decoration: none; transition: var(--transition); }
+.sitemap-col a:hover { color: var(--secondary); padding-left: 5px; }
+
+/* Footer */
+footer { text-align: center; padding: 2rem; background: #111; color: #666; border-top: 5px solid var(--secondary); }
+
+@media (max-width: 768px) { nav ul { display: none; } .hero-content h1 { font-size: 2.2rem; } .products-container { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MARU <span>DRY FRUITS</span></div>
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#sitemap">Sitemap</a></li>
+</ul>
+</nav>
+<div class="cart-icon" onclick="openCart()">
+<i class="fas fa-shopping-cart"></i>
+<span class="cart-count" id="cartCount">0</span>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Premium Quality Dry Fruits</h1>
+<p>Direct from nature to your doorstep. 100% Organic & Fresh.</p>
+<a href="#products" class="btn">Shop Now</a>
+</div>
+</section>
+
+<section class="promo-section">
+<div class="promo-item">
+<h3>Free Shipping</h3>
+<p>On Orders Over $50</p>
+</div>
+<div class="promo-item">
+<h3>100% Organic</h3>
+<p>Guaranteed Quality</p>
+</div>
+<div class="promo-item">
+<h3>24/7 Support</h3>
+<p>We are here to help</p>
+</div>
+</section>
+
+<section id="products">
+<h2 class="section-title">Our Products</h2>
+<div class="categories">
+<button class="cat-btn active" onclick="filterProducts('all', this)">All</button>
+<button class="cat-btn" onclick="filterProducts('nuts', this)">Nuts</button>
+<button class="cat-btn" onclick="filterProducts('berries', this)">Berries</button>
+<button class="cat-btn" onclick="filterProducts('seeds', this)">Seeds</button>
+</div>
+<div class="products-container" id="productsGrid"></div>
+</section>
+
+<section class="contact-section" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<form class="contact-form" onsubmit="handleContact(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea rows="5" placeholder="Your Message" required></textarea>
+<button type="submit" class="btn">Send Message</button>
+</form>
+</section>
+
+<section class="sitemap-section" id="sitemap">
+<div class="sitemap-col">
+<h3>Quick Links</h3>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Shop</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+<div class="sitemap-col">
+<h3>Categories</h3>
+<ul>
+<li><a href="#products" onclick="filterProducts('nuts')">Almonds & Walnuts</a></li>
+<li><a href="#products" onclick="filterProducts('berries')">Raisins & Cranberries</a></li>
+<li><a href="#products" onclick="filterProducts('seeds')">Pumpkin & Sunflower</a></li>
+</ul>
+</div>
+<div class="sitemap-col">
+<h3>Company</h3>
+<ul>
+<li><a href="#">About Us</a></li>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Terms & Conditions</a></li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2023 Maru Dry Fruits. All Rights Reserved.</p>
+</footer>
+
+<div class="modal" id="productModal">
+<div class="modal-content">
+<span class="close-modal" onclick="closeModal('productModal')">&times;</span>
+<img id="modalImg" src="" alt="" style="width:100%; height:250px; object-fit:cover; border-radius:5px;">
+<h2 id="modalTitle" style="margin: 15px 0; color: var(--primary);"></h2>
+<p id="modalDesc" style="margin-bottom: 15px; color: #666;"></p>
+<h3 id="modalPrice" style="color: var(--secondary); margin-bottom: 20px;"></h3>
+<button class="btn" id="modalAddBtn">Add to Cart</button>
+</div>
+</div>
+
+<div class="modal" id="cartModal">
+<div class="modal-content">
+<span class="close-modal" onclick="closeModal('cartModal')">&times;</span>
+<h2 style="color: var(--primary); margin-bottom: 15px;">Your Cart</h2>
+<div id="cartItems"></div>
+<div class="cart-total" id="cartTotal">Total: $0</div>
+</div>
+</div>
+
+<script>
+// Product Data
+const products = [
+    { id: 1, name: "Premium Almonds", category: "nuts", price: 15, img: "https://www.almadnitrader.com/cdn/shop/files/AmericanAlmondsBadaam.png?v=1729610105", desc: "High-quality crunchy almonds, rich in protein." },
+    { id: 2, name: "Roasted Cashews", category: "nuts", price: 18, img: "https://cleanplatemama.com/wp-content/uploads/2023/05/roasted-cashews-thumbnail.jpg", desc: "Perfectly roasted buttery cashews." },
+    { id: 3, name: "Salted Pistachios", category: "nuts", price: 20, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlC9TGYvWyoSlU5ZntaBJ2zfaFcIVDfJi-Bw&s", desc: "Green pistachios with a touch of sea salt." },
+    { id: 4, name: "Organic Walnuts", category: "nuts", price: 22, img: "https://nwwildfoods.com/cdn/shop/files/walnuts_raw.jpg?v=1763520661&width=3864", desc: "Brain-boosting fresh walnut kernels." },
+    { id: 5, name: "Golden Raisins", category: "berries", price: 12, img: "https://rasaint.com/wp-content/uploads/2025/12/RASA-Raisins.webp", desc: "Naturally sweet and sun-dried raisins." },
+    { id: 6, name: "Black Dates", category: "berries", price: 16, img: "https://5.imimg.com/data5/SELLER/Default/2020/8/DS/EN/VD/43898351/black-dates-500x500.jpg", desc: "Energy-packed soft black dates." },
+    { id: 7, name: "Dried Figs (Anjeer)", category: "berries", price: 19, img: "https://hunzafoods.com.pk/cdn/shop/files/800-dry-anjeer-dry-fruits-dried-figs-800-grams-each-200-g-pack-original-imagfyz7z32stftv.webp?v=1733137885&width=1200", desc: "Sweet and fibrous dried figs." },
+    { id: 8, name: "Pumpkin Seeds", category: "seeds", price: 8, img: "https://images.immediate.co.uk/production/volatile/sites/30/2023/03/Bowl-of-pumpkin-seeds-b4a5510.jpg", desc: "Healthy pumpkin seeds for snacking." },
+    { id: 9, name: "Sunflower Seeds", category: "seeds", price: 7, img: "https://snacks.pk/cdn/shop/files/buybestqualityoganicSunflowerseeds-inpakistan_1.png?v=1708409413", desc: "Nutritious roasted sunflower seeds." }
+];
+
+let cart = [];
+const productsGrid = document.getElementById('productsGrid');
+
+function renderProducts(list) {
+    productsGrid.innerHTML = '';
+    list.forEach((p) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <img src="${p.img}" alt="${p.name}" class="product-img">
+            <div class="product-info">
+                <h3 class="product-title">${p.name}</h3>
+                <p class="product-price">$${p.price}</p>
+                <div class="card-btns">
+                    <button class="btn-sm btn-view" onclick="openProductModal(${p.id})">View Details</button>
+                    <button class="btn-sm btn-add" onclick="addToCart(${p.id})">Add to Cart</button>
+                </div>
+            </div>`;
+        productsGrid.appendChild(card);
+    });
+}
+
+function filterProducts(category, btn) {
+    if(btn) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+    const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+    renderProducts(filtered);
+}
+
+function openProductModal(id) {
+    const product = products.find(p => p.id === id);
+    document.getElementById('modalImg').src = product.img;
+    document.getElementById('modalTitle').innerText = product.name;
+    document.getElementById('modalDesc').innerText = product.desc;
+    document.getElementById('modalPrice').innerText = `$${product.price}`;
+    document.getElementById('modalAddBtn').onclick = () => { addToCart(product.id); closeModal('productModal'); };
+    document.getElementById('productModal').style.display = 'flex';
+}
+
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    cart.push(product);
+    updateCart();
+}
+
+function updateCart() {
+    document.getElementById('cartCount').innerText = cart.length;
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    cartItems.innerHTML = '';
+    let total = 0;
+    
+    cart.forEach((item, index) => {
+        total += item.price;
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.img}">
+                <div class="cart-item-details">
+                    <p class="cart-item-title">${item.name}</p>
+                    <p class="cart-item-price">$${item.price}</p>
+                </div>
+                <button class="remove-btn" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i></button>
+            </div>`;
+    });
+    cartTotal.innerText = `Total: $${total}`;
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+function handleContact(e) { e.preventDefault(); alert("Message sent successfully!"); e.target.reset(); }
+
+// Initial Render
+renderProducts(products);
+</script>
+</body>
+</html>
